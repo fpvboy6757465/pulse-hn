@@ -1,0 +1,20 @@
+{
+  "name": "Pulse — Hacker News reader",
+  "short_name": "Pulse",
+  "description": "Быстрый клиент Hacker News: ленты top/new/best, пагинация, TTL-кэш, закладки и офлайн-режим.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070b10",
+  "theme_color": "#0b0f14",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
