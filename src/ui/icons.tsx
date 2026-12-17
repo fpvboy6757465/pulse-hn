@@ -34,7 +34,7 @@ export function PulseMark(props: IconProps) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="36" cy="23" r="2" fill="#7de3c3" />
+      <circle cx="36" cy="23" r="2" fill="#ff7a45" />
     </svg>
   )
 }
