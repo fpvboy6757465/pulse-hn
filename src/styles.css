@@ -234,10 +234,10 @@ a:focus-visible {
 
 .views__item.is-active {
   color: #05060f;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  border-color: rgba(255, 255, 255, 0.16);
+  background: #ffffff;
+  border-color: #ffffff;
   font-weight: 680;
-  box-shadow: 0 8px 26px -12px rgba(125, 233, 255, 0.7);
+  box-shadow: 0 8px 26px -12px rgba(255, 255, 255, 0.45);
 }
 
 .views__badge {
@@ -357,13 +357,14 @@ a:focus-visible {
 
 .button--accent {
   margin-top: 6px;
-  color: #170b05;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 10px 26px -14px rgba(155, 140, 255, 0.75);
+  color: #05060f;
+  background: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 10px 26px -14px rgba(255, 255, 255, 0.55);
 }
 
 .button--accent:hover {
-  filter: brightness(1.05);
+  background: #ffffff;
 }
 
 .banner {
@@ -601,17 +602,16 @@ a:focus-visible {
 .button--load {
   min-width: 230px;
   padding: 12px 24px;
-  color: var(--ink);
-  border-color: var(--line-strong);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent),
-    var(--panel);
+  color: #05060f;
+  border-color: #ffffff;
+  background: #ffffff;
   font-size: 0.9rem;
 }
 
 .button--load:hover:not(:disabled) {
-  border-color: var(--accent);
-  color: var(--accent-2);
+  border-color: #ffffff;
+  color: #05060f;
+  background: #ffffff;
 }
 
 .pagination__note,
