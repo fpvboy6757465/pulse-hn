@@ -8,11 +8,11 @@
   --muted: #7c8c9b;
   --line: rgba(160, 190, 215, 0.13);
   --line-strong: rgba(160, 190, 215, 0.24);
-  --accent: #ff7a45;
-  --accent-2: #ff9a6b;
-  --accent-soft: rgba(255, 122, 69, 0.13);
-  --mint: #7de3c3;
-  --mint-soft: rgba(125, 227, 195, 0.12);
+  --accent: #7de9ff;
+  --accent-2: #b3a5ff;
+  --accent-soft: rgba(125, 233, 255, 0.13);
+  --mint: #9b8cff;
+  --mint-soft: rgba(155, 140, 255, 0.14);
   --amber: #ffcc66;
   --danger: #ff6b6b;
   --radius-lg: 20px;
@@ -81,8 +81,8 @@ a:focus-visible {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(680px 420px at 12% -6%, rgba(255, 122, 69, 0.16), transparent 70%),
-    radial-gradient(620px 480px at 96% 8%, rgba(125, 227, 195, 0.09), transparent 72%),
+    radial-gradient(680px 420px at 12% -6%, rgba(125, 233, 255, 0.15), transparent 70%),
+    radial-gradient(620px 480px at 96% 8%, rgba(155, 140, 255, 0.12), transparent 72%),
     linear-gradient(180deg, transparent 0%, rgba(7, 11, 16, 0.6) 100%),
     repeating-linear-gradient(
       90deg,
@@ -167,7 +167,7 @@ a:focus-visible {
 
 .connection.is-online {
   color: var(--mint);
-  border-color: rgba(125, 227, 195, 0.25);
+  border-color: rgba(155, 140, 255, 0.28);
   background: var(--mint-soft);
 }
 
@@ -182,19 +182,19 @@ a:focus-visible {
   height: 7px;
   border-radius: 50%;
   background: var(--mint);
-  box-shadow: 0 0 0 0 rgba(125, 227, 195, 0.55);
+  box-shadow: 0 0 0 0 rgba(155, 140, 255, 0.6);
   animation: pulse-dot 2.2s ease-out infinite;
 }
 
 @keyframes pulse-dot {
   0% {
-    box-shadow: 0 0 0 0 rgba(125, 227, 195, 0.55);
+    box-shadow: 0 0 0 0 rgba(155, 140, 255, 0.6);
   }
   70% {
-    box-shadow: 0 0 0 7px rgba(125, 227, 195, 0);
+    box-shadow: 0 0 0 7px rgba(155, 140, 255, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(125, 227, 195, 0);
+    box-shadow: 0 0 0 0 rgba(155, 140, 255, 0);
   }
 }
 
@@ -233,11 +233,11 @@ a:focus-visible {
 }
 
 .views__item.is-active {
-  color: #160b05;
+  color: #05060f;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   border-color: rgba(255, 255, 255, 0.16);
   font-weight: 680;
-  box-shadow: 0 8px 26px -12px rgba(255, 122, 69, 0.75);
+  box-shadow: 0 8px 26px -12px rgba(125, 233, 255, 0.7);
 }
 
 .views__badge {
@@ -359,7 +359,7 @@ a:focus-visible {
   margin-top: 6px;
   color: #170b05;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 10px 26px -14px rgba(255, 122, 69, 0.8);
+  box-shadow: 0 10px 26px -14px rgba(155, 140, 255, 0.75);
 }
 
 .button--accent:hover {
