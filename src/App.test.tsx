@@ -105,7 +105,7 @@ describe('App', () => {
 
     expect(await screen.findByRole('heading', { name: 'История номер 12' })).toBeInTheDocument()
     expect(screen.getByText('показано 12 из 12')).toBeInTheDocument()
-    expect(screen.getByText(/Вы дошли до конца ленты — 12 историй/)).toBeInTheDocument()
+    expect(screen.getByText(/Вы дошли до конца ленты: 12 историй/)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /Загрузить ещё/ })).not.toBeInTheDocument()
     expect(storyRequests(fetchMock).sort((a, b) => a - b)).toEqual(topIds)
   })
@@ -238,7 +238,7 @@ describe('App', () => {
 
     expect(screen.getByRole('heading', { name: 'История номер 1' })).toBeInTheDocument()
     expect(
-      await screen.findByText('Не удалось обновить ленту — показаны сохранённые данные.'),
+      await screen.findByText('Не удалось обновить ленту: показаны сохранённые данные.'),
     ).toBeInTheDocument()
   })
 
@@ -252,13 +252,13 @@ describe('App', () => {
     window.dispatchEvent(new Event('offline'))
     expect(await screen.findByTestId('connection')).toHaveTextContent('офлайн')
     expect(
-      screen.getByText('Сети нет — Pulse показывает кэш и сохранённые закладки.'),
+      screen.getByText('Сети нет: Pulse показывает кэш и сохранённые закладки.'),
     ).toBeInTheDocument()
 
     window.dispatchEvent(new Event('online'))
     expect(await screen.findByTestId('connection')).toHaveTextContent('онлайн')
     expect(
-      screen.queryByText('Сети нет — Pulse показывает кэш и сохранённые закладки.'),
+      screen.queryByText('Сети нет: Pulse показывает кэш и сохранённые закладки.'),
     ).not.toBeInTheDocument()
   })
 })

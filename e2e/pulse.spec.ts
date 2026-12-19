@@ -88,12 +88,12 @@ test.describe('Pulse — Hacker News reader', () => {
     await page.getByRole('button', { name: 'Загрузить ещё 8' }).click()
     await expect(page.getByRole('heading', { name: 'История Pulse 16', exact: true })).toBeVisible()
     await expect(page.getByText('показано 16 из 20')).toBeVisible()
-    await expect(page.getByText('Страница 2 · всего в ленте 20 историй')).toBeVisible()
+    await expect(page.getByText('Страница 2, всего в ленте 20 историй')).toBeVisible()
 
     await page.getByRole('button', { name: 'Загрузить ещё 4' }).click()
     await expect(page.getByRole('heading', { name: 'История Pulse 20', exact: true })).toBeVisible()
     await expect(page.getByText('показано 20 из 20')).toBeVisible()
-    await expect(page.getByText(/Вы дошли до конца ленты — 20 историй/)).toBeVisible()
+    await expect(page.getByText(/Вы дошли до конца ленты: 20 историй/)).toBeVisible()
     await expect(page.getByRole('button', { name: /Загрузить ещё/ })).toHaveCount(0)
 
     const nav = page.getByRole('navigation', { name: 'Разделы' })
@@ -192,7 +192,7 @@ test.describe('Pulse — Hacker News reader', () => {
     await page.evaluate(() => window.dispatchEvent(new Event('offline')))
     await expect(page.getByTestId('connection')).toContainText('офлайн')
     await expect(
-      page.getByText(/показаны сохранённые данные|Сети нет — Pulse показывает кэш/).first(),
+      page.getByText(/показаны сохранённые данные|Сети нет: Pulse показывает кэш/).first(),
     ).toBeVisible()
 
     await page.getByRole('button', { name: 'Добавить в закладки: История Pulse 2' }).click()

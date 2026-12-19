@@ -91,7 +91,7 @@ function FeedView({ feed, now, onDataSettled, bookmarkIds, onToggleBookmark }: F
         <h2>Лента не отвечает</h2>
         <p>{error ?? 'Не удалось загрузить истории Hacker News.'}</p>
         {ids.length > 0 && (
-          <p className="state-note">В кэше есть {ids.length} id — попробуйте обновить ещё раз.</p>
+          <p className="state-note">В кэше есть {ids.length} id, попробуйте обновить ещё раз.</p>
         )}
         <button type="button" className="button button--accent" onClick={reload}>
           Попробовать снова
@@ -178,12 +178,12 @@ function FeedView({ feed, now, onDataSettled, bookmarkIds, onToggleBookmark }: F
                 {loadingMore ? 'Загружаем…' : `Загрузить ещё ${Math.min(PAGE_SIZE, ids.length - page * PAGE_SIZE)}`}
               </button>
               <p className="pagination__note">
-                Страница {page} · всего в ленте {ids.length} историй
+                Страница {page}, всего в ленте {ids.length} историй
               </p>
             </>
           ) : (
             <p className="pagination__end">
-              <span aria-hidden="true">∎</span> Вы дошли до конца ленты — {ids.length} историй
+              Вы дошли до конца ленты: {ids.length} историй
             </p>
           )}
         </div>
@@ -208,7 +208,7 @@ function BookmarksView({ bookmarks, now, onToggleBookmark, onOpenFeed }: Bookmar
         </span>
         <h2>Закладок пока нет</h2>
         <p>
-          Нажмите «В закладки» на любой истории — она сохранится в этом браузере и будет
+          Нажмите «В закладки» на любой истории: она сохранится в этом браузере и будет
           доступна даже без сети.
         </p>
         <button type="button" className="button button--accent" onClick={onOpenFeed}>
@@ -264,8 +264,6 @@ export default function App() {
 
   return (
     <div className="app">
-      <div className="ambient" aria-hidden="true" />
-
       <header className="topbar">
         <a
           className="brand"
@@ -274,7 +272,7 @@ export default function App() {
             event.preventDefault()
             setView('top')
           }}
-          aria-label="Pulse — на главную ленту"
+          aria-label="Pulse, на главную ленту"
         >
           <PulseMark className="brand__mark" />
           <span className="brand__text">
@@ -289,10 +287,7 @@ export default function App() {
             data-testid="connection"
           >
             {online ? (
-              <>
-                <span className="connection__dot" aria-hidden="true" />
-                онлайн
-              </>
+              'онлайн'
             ) : (
               <>
                 <WifiOffIcon width={14} height={14} />
@@ -306,7 +301,7 @@ export default function App() {
       {!online && (
         <div className="banner banner--top" role="status">
           <WifiOffIcon width={17} height={17} />
-          <span>Сети нет — Pulse показывает кэш и сохранённые закладки.</span>
+          <span>Сети нет: Pulse показывает кэш и сохранённые закладки.</span>
         </div>
       )}
 
@@ -349,9 +344,9 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <span>Pulse · портфолио-проект</span>
+        <span>Pulse, портфолио-проект</span>
         <span>
-          данные — официальный Hacker News API · кэш 5 минут · закладки в localStorage
+          данные из официального Hacker News API, кэш 5 минут, закладки в localStorage
         </span>
       </footer>
     </div>

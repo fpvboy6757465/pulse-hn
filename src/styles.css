@@ -18,7 +18,7 @@
   --radius-lg: 20px;
   --radius-md: 14px;
   --radius-sm: 10px;
-  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
   color-scheme: dark;
   font-family: var(--font-sans);
@@ -68,33 +68,9 @@ a:focus-visible {
 }
 
 .app {
-  position: relative;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  isolation: isolate;
-}
-
-.ambient {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(680px 420px at 12% -6%, rgba(255, 122, 69, 0.15), transparent 70%),
-    radial-gradient(620px 480px at 96% 8%, rgba(255, 178, 122, 0.12), transparent 72%),
-    linear-gradient(180deg, transparent 0%, rgba(22, 24, 28, 0.6) 100%),
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 79px,
-      rgba(237, 239, 243, 0.035) 79px 80px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      transparent 0 79px,
-      rgba(237, 239, 243, 0.03) 79px 80px
-    );
-  mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
 }
 
 /* ---------- Шапка ---------- */
@@ -137,10 +113,7 @@ a:focus-visible {
 
 .brand__text small {
   margin-top: 3px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.76rem;
   color: var(--muted);
 }
 
@@ -157,10 +130,7 @@ a:focus-visible {
   padding: 6px 11px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.76rem;
   color: var(--muted);
   background: rgba(30, 33, 39, 0.7);
 }
@@ -175,27 +145,6 @@ a:focus-visible {
   color: var(--amber);
   border-color: rgba(255, 204, 102, 0.3);
   background: rgba(255, 204, 102, 0.1);
-}
-
-.connection__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--mint);
-  box-shadow: 0 0 0 0 rgba(255, 178, 122, 0.6);
-  animation: pulse-dot 2.2s ease-out infinite;
-}
-
-@keyframes pulse-dot {
-  0% {
-    box-shadow: 0 0 0 0 rgba(255, 178, 122, 0.6);
-  }
-  70% {
-    box-shadow: 0 0 0 7px rgba(255, 178, 122, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(255, 178, 122, 0);
-  }
 }
 
 /* ---------- Навигация ---------- */
@@ -237,7 +186,6 @@ a:focus-visible {
   background: #ffffff;
   border-color: #ffffff;
   font-weight: 680;
-  box-shadow: 0 8px 26px -12px rgba(255, 255, 255, 0.45);
 }
 
 .views__badge {
@@ -360,7 +308,6 @@ a:focus-visible {
   color: #16181c;
   background: #ffffff;
   border-color: #ffffff;
-  box-shadow: 0 10px 26px -14px rgba(255, 255, 255, 0.55);
 }
 
 .button--accent:hover {
@@ -406,30 +353,12 @@ a:focus-visible {
   padding: 17px 18px 17px 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.028), transparent 42%),
-    var(--panel);
-  transition:
-    border-color 0.2s ease,
-    transform 0.2s ease,
-    background-color 0.2s ease;
-  animation: rise 0.32s ease both;
+  background: var(--panel);
+  transition: border-color 0.2s ease;
 }
 
 .story:hover {
   border-color: var(--line-strong);
-  transform: translateY(-1px);
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .story__rank {
@@ -471,14 +400,6 @@ a:focus-visible {
 
 .story__domain--ask {
   color: var(--amber);
-}
-
-.story__dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-  flex: none;
 }
 
 .story__age {
@@ -620,12 +541,6 @@ a:focus-visible {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--muted);
-}
-
-.pagination__end span {
-  color: var(--accent);
-  font-size: 0.6rem;
-  vertical-align: 1px;
 }
 
 .panel {

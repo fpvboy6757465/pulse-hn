@@ -32,7 +32,6 @@ export function StoryCard({ story, rank, bookmarked, onToggleBookmark, now }: St
         <div className="story__top">
           {story.domain ? (
             <span className="story__domain">
-              <span className="story__dot" aria-hidden="true" />
               {story.domain}
             </span>
           ) : (

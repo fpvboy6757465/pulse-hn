@@ -41,7 +41,7 @@ function createInitialState(feed: FeedType): InitialState {
 }
 
 function itemsNotice(failedCount: number, hasStale: boolean): string | null {
-  if (hasStale) return 'Нет связи с Hacker News — показаны сохранённые данные.'
+  if (hasStale) return 'Нет связи с Hacker News: показаны сохранённые данные.'
   if (failedCount > 0) {
     return `Не удалось загрузить ${failedCount} ${pluralize(failedCount, 'историю', 'истории', 'историй')}. Попробуйте обновить.`
   }
@@ -91,7 +91,7 @@ export function useFeed(feed: FeedType): FeedController {
         const ids = result.ids
         const targetIds = ids.slice(0, PAGE_SIZE)
         let feedNotice: string | null =
-          result.stale ? 'Не удалось обновить ленту — показаны сохранённые данные.' : null
+          result.stale ? 'Не удалось обновить ленту: показаны сохранённые данные.' : null
 
         if (targetIds.length === 0) {
           setState((previous) => ({

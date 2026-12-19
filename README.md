@@ -147,7 +147,7 @@ interface Story {
 |---|---|
 | UI | React 19, TypeScript 6, собственные SVG-иконки, CSS с токенами |
 | Сборка | Vite 8 |
-| Шрифты | Inter Variable, JetBrains Mono Variable (локально через `@fontsource-variable`) |
+| Шрифты | системный sans-serif и JetBrains Mono Variable (локально через `@fontsource-variable/jetbrains-mono`) |
 | Unit/компонентные тесты | Vitest 5, jsdom, Testing Library, jest-dom, user-event |
 | E2E | Playwright 1.66 (Chromium), перехват HN API через `page.route` |
 | Линтер и типы | ESLint 10 (flat config, typescript-eslint, react-hooks), `tsc --noEmit` |
